@@ -1,0 +1,29 @@
+include ../components/data.pug
+include ../components/mixin.pug
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport", content="width=device-width, initial-scale=1.0")
+    title #{title}  
+  body 
+    header
+      h2=title 
+
+    nav
+      +createMenu(dictMenu, 'Главная')
+
+    div.images
+      each pict in listImages
+        img(src=require("../images/" + pict))
+
+    article
+      each item in listSections
+        section
+          h3=item.header 
+          img(src=require("../images/" + item.image))
+          p=item.text 
+            a(href="#") &hellip;
+    
+    footer
+      h4 &copy; пример моей страницы
